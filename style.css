@@ -1,83 +1,283 @@
-:root {
-  --bg1:#3b82f6;
-  --bg2:#9333ea;
-  --card-bg:rgba(255,255,255,.12);
-  --text:#fff;
-  --btn1:#06b6d4;
-  --btn2:#3b82f6;
-  --nav-bg:rgba(255,255,255,.12);
-  --active:rgba(255,255,255,.25);
+const flavors = [
+  {
+    id: 'original', name: 'Original', desc: 'Классический цитрус',
+    longDesc: 'Свежий цитрусовый вкус с лёгкой кислинкой и освежающим послевкусием. Классика LIT ENERGY — идеален для утреннего старта и бодрости в течение дня.',
+    notes: ['Цитрус', 'Свежесть', 'Бодрость'],
+    stats: { caffeine: '150 мг', sugar: '8 г', kcal: '95', volume: '450 мл' },
+    c1: '#8bc34a', c2: '#33691e', c3: '#1b5e20', sw1: '#8bc34a', sw2: '#1b5e20'
+  },
+  {
+    id: 'mango', name: 'Mango', desc: 'Сочный манго',
+    longDesc: 'Сочный тропический манго с бархатистой сладостью. Взрыв яркого вкуса, который заряжает энергией и поднимает настроение.',
+    notes: ['Манго', 'Тропики', 'Сладость'],
+    stats: { caffeine: '150 мг', sugar: '11 г', kcal: '110', volume: '450 мл' },
+    c1: '#ffb300', c2: '#ff6f00', c3: '#e65100', sw1: '#ffb300', sw2: '#e65100'
+  },
+  {
+    id: 'berry', name: 'Berry', desc: 'Ягодный микс',
+    longDesc: 'Насыщенный ягодный микс: малина, черника и спелая вишня. Глубокий вкус с приятной кислинкой для яркого заряда.',
+    notes: ['Малина', 'Черника', 'Вишня'],
+    stats: { caffeine: '150 мг', sugar: '10 г', kcal: '105', volume: '450 мл' },
+    c1: '#9c27b0', c2: '#c2185b', c3: '#4a148c', sw1: '#c2185b', sw2: '#4a148c'
+  },
+  {
+    id: 'citrus', name: 'Citrus', desc: 'Взрывной цитрус',
+    longDesc: 'Взрывной цитрусовый микс: лимон, лайм и грейпфрут. Максимальная свежесть и бодрящая кислинка в каждом глотке.',
+    notes: ['Лимон', 'Лайм', 'Грейпфрут'],
+    stats: { caffeine: '160 мг', sugar: '7 г', kcal: '90', volume: '450 мл' },
+    c1: '#fdd835', c2: '#f57f17', c3: '#bf360c', sw1: '#fdd835', sw2: '#f57f17'
+  },
+  {
+    id: 'tropical', name: 'Tropical', desc: 'Тропический микс',
+    longDesc: 'Тропический коктейль: ананас, маракуйя и гуава. Экзотический вкус, который переносит на солнечный пляж.',
+    notes: ['Ананас', 'Маракуйя', 'Гуава'],
+    stats: { caffeine: '150 мг', sugar: '12 г', kcal: '115', volume: '450 мл' },
+    c1: '#00bcd4', c2: '#00897b', c3: '#00695c', sw1: '#00bcd4', sw2: '#00695c'
+  },
+  {
+    id: 'watermelon', name: 'Watermelon', desc: 'Свежий арбуз',
+    longDesc: 'Свежий арбузный вкус с лёгкой мятной ноткой. Летняя прохлада и мощный заряд энергии в одной банке.',
+    notes: ['Арбуз', 'Мята', 'Прохлада'],
+    stats: { caffeine: '150 мг', sugar: '9 г', kcal: '100', volume: '450 мл' },
+    c1: '#ff5252', c2: '#2e7d32', c3: '#c62828', sw1: '#ff5252', sw2: '#2e7d32'
+  }
+];
+
+const root = document.documentElement;
+const can = document.getElementById('can');
+const canBody = document.getElementById('canBody');
+const flavorNameEl = document.getElementById('flavorName');
+const listEl = document.getElementById('flavorsList');
+const backdrop = document.getElementById('backdrop');
+const detailsClose = document.getElementById('detailsClose');
+const shakeHint = document.getElementById('shakeHint');
+const bubblesEl = document.getElementById('bubbles');
+const onboarding = document.getElementById('onboarding');
+const onboardingClose = document.getElementById('onboardingClose');
+
+let currentFlavor = flavors[0].id;
+let swapTimer = null;
+let endTimer = null;
+let clickTimer = null;
+let canState = 'normal'; // normal | shaken | opened
+
+// ============ Генерация списка вкусов ============
+flavors.forEach(f => {
+  const btn = document.createElement('button');
+  btn.className = 'flavor';
+  btn.dataset.id = f.id;
+  btn.style.setProperty('--sw1', f.sw1);
+  btn.style.setProperty('--sw2', f.sw2);
+  btn.innerHTML = `
+    <span class="swatch"></span>
+    <span class="flavor-info">
+      <span class="flavor-title">${f.name}</span>
+      <span class="flavor-desc">${f.desc}</span>
+    </span>
+  `;
+  btn.addEventListener('click', () => selectFlavor(f.id));
+  listEl.appendChild(btn);
+});
+
+// ============ Применение вкуса ============
+function applyFlavor(f) {
+  root.style.setProperty('--c1', f.c1);
+  root.style.setProperty('--c2', f.c2);
+  root.style.setProperty('--c3', f.c3);
+  flavorNameEl.textContent = f.name;
+
+  document.querySelectorAll('.flavor').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.id === f.id);
+  });
+
+  updateDetails(f.id);
 }
 
-[data-theme="light"]{
-  --bg1:#f3f4f6;
-  --bg2:#e5e7eb;
-  --card-bg:rgba(255,255,255,.7);
-  --text:#111827;
-  --nav-bg:rgba(255,255,255,.7);
-  --active:rgba(0,0,0,.15);
+function updateDetails(flavorId) {
+  const f = flavors.find(x => x.id === flavorId);
+  if (!f) return;
+
+  const card = document.getElementById('canDetails');
+  card.style.setProperty('--accent', f.c1);
+
+  document.getElementById('detailsTitle').textContent = f.name;
+  document.getElementById('detailsDesc').textContent = f.longDesc;
+  document.getElementById('detailsNotes').innerHTML =
+    f.notes.map(n => `<span class="note">${n}</span>`).join('');
+  document.getElementById('detailsStats').innerHTML = `
+    <div class="stat"><span class="stat-value">${f.stats.caffeine}</span><span class="stat-label">Кофеин</span></div>
+    <div class="stat"><span class="stat-value">${f.stats.sugar}</span><span class="stat-label">Сахар</span></div>
+    <div class="stat"><span class="stat-value">${f.stats.kcal}</span><span class="stat-label">Ккал</span></div>
+    <div class="stat"><span class="stat-value">${f.stats.volume}</span><span class="stat-label">Объём</span></div>
+  `;
 }
 
-[data-theme="black"]{
-  --bg1:#000;
-  --bg2:#000;
-  --card-bg:rgba(20,20,20,.85);
-  --text:#f5f5f5;
+// ============ Позиционирование карточки ============
+function positionCard() {
+  const details = document.getElementById('canDetails');
+  if (window.innerWidth <= 900) {
+    details.style.left = '';
+    details.style.top = '';
+    details.style.width = '';
+    return;
+  }
+  const panel = document.querySelector('.can-panel');
+  const rect = panel.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+  const canHalfWidth = 162;
+  const gap = 36;
+  const cardWidth = 340;
+  let left = centerX + canHalfWidth + gap;
+  if (left + cardWidth > window.innerWidth - 24) {
+    left = window.innerWidth - cardWidth - 24;
+  }
+  if (left < 24) left = 24;
+  details.style.left = left + 'px';
+  details.style.top = centerY + 'px';
+  details.style.width = cardWidth + 'px';
 }
 
-*{box-sizing:border-box}
+// ============ Выбор вкуса ============
+function selectFlavor(id) {
+  if (id === currentFlavor) return;
+  const f = flavors.find(x => x.id === id);
+  if (!f) return;
+  currentFlavor = id;
 
-body{
-  margin:0;
-  font-family:Century Gothic,sans-serif;
-  color:var(--text);
-  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  can.classList.remove('spinning');
+  void can.offsetWidth;
+  can.classList.add('spinning');
+
+  clearTimeout(swapTimer);
+  clearTimeout(endTimer);
+  swapTimer = setTimeout(() => applyFlavor(f), 400);
+  endTimer = setTimeout(() => can.classList.remove('spinning'), 800);
 }
 
-.nav{
-  max-width:1100px;
-  margin:auto;
-  padding:12px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  position:sticky;
-  top:0;
-  backdrop-filter:blur(15px);
+// ============ Разворачивание карточки ============
+function expand() {
+  updateDetails(currentFlavor);
+  positionCard();
+  document.body.classList.add('expanded');
+}
+function collapse() {
+  document.body.classList.remove('expanded');
+}
+function handleSingleClick() {
+  if (document.body.classList.contains('expanded')) collapse();
+  else expand();
 }
 
-.container{max-width:1100px;margin:auto;padding:40px 20px}
-
-.content{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+// ============ Встряхивание банки ============
+function shakeCan() {
+  canBody.classList.remove('shaking');
+  void canBody.offsetWidth;
+  canBody.classList.add('shaking');
+  setTimeout(() => canBody.classList.remove('shaking'), 700);
 }
 
-.card {
-  background: var(--card-bg);
-  border-radius: 20px;
-  padding: 30px;
-  border: 1px solid rgba(255,255,255,0.25);
-  backdrop-filter: blur(15px);
-  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-
-  opacity: 1; /* ВАЖНО */
-  transform: none;
+function showShakeHint() {
+  shakeHint.classList.add('show');
+}
+function hideShakeHint() {
+  shakeHint.classList.remove('show');
 }
 
-
-.card:not(.show){
-  opacity:0;
-  transform:translateY(30px);
+// ============ Открытие банки ============
+function openCan() {
+  hideShakeHint();
+  can.classList.add('opened');
+  spawnBubbles();
+  const foam = can.querySelector('.foam');
+  foam.style.animation = 'none';
+  void foam.offsetWidth;
+  foam.style.animation = '';
 }
 
-.card.show {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+function spawnBubbles() {
+  bubblesEl.innerHTML = '';
+  for (let i = 0; i < 12; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    b.style.left = (15 + Math.random() * 70) + '%';
+    b.style.animationDelay = (Math.random() * 2) + 's';
+    b.style.animationDuration = (1.8 + Math.random() * 1.5) + 's';
+    const size = 3 + Math.random() * 6;
+    b.style.width = b.style.height = size + 'px';
+    bubblesEl.appendChild(b);
+  }
 }
 
+// ============ Двойной клик ============
+function handleDoubleClick() {
+  if (canState === 'normal') {
+    shakeCan();
 
-@media(max-width:900px){
-  .content{grid-template-columns:1fr}
+  canState = 'shaken';
+    setTimeout(() => {
+      if (canState === 'shaken') showShakeHint();
+    }, 700);
+  } else if (canState === 'shaken') {
+    openCan();
+    canState = 'opened';
+  }
 }
+
+// ============ Обработка кликов по банке ============
+can.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (clickTimer) {
+    clearTimeout(clickTimer);
+    clickTimer = null;
+    handleDoubleClick();
+    return;
+  }
+  clickTimer = setTimeout(() => {
+    clickTimer = null;
+    handleSingleClick();
+  }, 300);
+});
+
+// Клавиатура для банки
+can.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    handleSingleClick();
+  }
+});
+
+// Клик по фону / крестик / Esc
+backdrop.addEventListener('click', collapse);
+detailsClose.addEventListener('click', (e) => {
+  e.stopPropagation();
+  collapse();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('expanded')) collapse();
+});
+
+window.addEventListener('resize', positionCard);
+
+// ============ Онбординг ============
+function showOnboarding() {
+  const targets = document.querySelectorAll('.flavor, .can, .details-close');
+  targets.forEach(el => el.classList.add('onboarding-highlight'));
+  onboarding.classList.add('show');
+}
+
+function hideOnboarding() {
+  onboarding.classList.remove('show');
+  document.querySelectorAll('.onboarding-highlight').forEach(el => el.classList.remove('onboarding-highlight'));
+}
+
+onboardingClose.addEventListener('click', hideOnboarding);
+onboarding.addEventListener('click', (e) => {
+  if (e.target === onboarding) hideOnboarding();
+});
+
+// ============ Старт ============
+applyFlavor(flavors[0]);
+setTimeout(showOnboarding, 400);
+
+  
