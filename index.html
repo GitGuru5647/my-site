@@ -1,77 +1,115 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MaxDev — портфолио</title>
-
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css?v=4">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIT ENERGY — Выбери свой вкус</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="page">
+<!-- Онбординг -->
+<div class="onboarding" id="onboarding">
+  <div class="onboarding-card">
+    <div class="onboarding-header">
+      <span class="onboarding-badge">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+          <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+        </svg>
+        Навигация
+      </span>
+      <button class="onboarding-close" id="onboardingClose">Понятно</button>
+    </div>
+    <h2 class="onboarding-title">Что здесь можно делать</h2>
+    <ul class="onboarding-list">
+      <li><span class="onboarding-num">1</span><span><b>Банка</b> — одиночный клик откроет описание, <b>2× клик</b> встряхнёт её</span></li>
+      <li><span class="onboarding-num">2</span><span><b>Вкусы</b> — выбери вкус, банка прокрутится и сменит дизайн</span></li>
+      <li><span class="onboarding-num">3</span><span><b>Крестик</b> или <b>Esc</b> — закрыть карточку описания</span></li>
+      <li><span class="onboarding-num">4</span><span><b>Встряхни 2 раза</b>, затем ещё <b>2 раза</b> — банка откроется</span></li>
+    </ul>
+  </div>
+</div>
 
-    <!-- ================= NAV ================= -->
-    <nav class="nav">
-      <div class="logo">
-        <span class="logo-dot"></span>
-        <span class="logo-text">MaxDev</span>
-      </div>
+<div class="ambient a1"></div>
+<div class="ambient a2"></div>
 
-      <div class="nav-right" id="navLinks">
-        <a href="#about" class="nav-link">Обо мне</a>
-        <a href="#skills" class="nav-link">Навыки</a>
-        <a href="#projects" class="nav-link">Проекты</a>
-        <a href="#experience" class="nav-link">Опыт</a>
-        <a href="#contact" class="nav-link">Контакты</a>
-
-        <button class="theme-btn" id="themeBtn" aria-label="Сменить тему">
-          🌙
-        </button>
-      </div>
-
-      <button class="burger" id="burger" aria-label="Открыть меню">
-        ☰
-      </button>
-    </nav>
-
-    <!-- ================= CONTENT ================= -->
-    <div class="container">
-
-      <header class="header">
-        <h1>Привет 👋</h1>
-        <p>Это мой первый стильный сайт на GitHub Pages 🚀</p>
-
-        <a
-          href="https://t.me/HEGR_FOV"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn"
-        >
-          Перейти в мой TGK
-        </a>
-      </header>
-
-      <main class="content">
-
-        <section id="about" class="card">
-          <h2>Обо мне</h2>
-          <p>
-            Меня зовут Максим, я создаю сайты, учусь и развиваюсь
-            в веб-разработке. Это мой первый проект на GitHub Pages.
-          </p>
-        </section>
-
-        <section id="skills" class="card">
-          <h2>Навыки</h2>
-          <div class="skills">
-            <span class="skill">HTML</span>
-            <span class="skill">CSS</span>
-            <span class="skill">GitHub</span>
-            <span class="skill">JavaScript</span>
+<div class="app">
+  <!-- Банка -->
+  <div class="can-panel">
+    <div class="stage">
+      <div class="can-float">
+        <div class="can-zoom">
+          <div class="can" id="can" tabindex="0" role="button" aria-label="Банка LIT ENERGY">
+            <div class="can-body" id="canBody">
+              <div class="can-label">
+                <svg class="bolt" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+                </svg>
+                <div class="brand">LIT</div>
+                <div class="brand-sub"><span>ENERGY</span></div>
+                <div class="flavor-badge">
+                  <span class="flavor-name" id="flavorName">Original</span>
+                </div>
+              </div>
+              <div class="opening"></div>
+              <div class="rim rim-top"></div>
+              <div class="rim rim-bottom"></div>
+            </div>
+            <div class="foam"></div>
+            <div class="bubbles" id="bubbles"></div>
           </div>
-        </section>
+          <div class="shake-hint" id="shakeHint">Нажми ещё 2 раза</div>
+        </div>
+      </div>
+      <div class="shadow"></div>
+      <div class="can-hint">Клик — описание · 2× — встряхнуть</div>
+    </div>
+  </div>
 
-        <section id="projects" class="card">
-          <
+  <!-- Вкусы -->
+  <div class="flavors-panel">
+    <div class="panel-header">
+      <div class="eyebrow">
+        <svg class="eyebrow-bolt" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+        </svg>
+        LIT ENERGY
+      </div>
+      <h1>Выбери<br>свой вкус</h1>
+      <p>Шесть уникальных вкусов. Один заряд энергии.</p>
+    </div>
+    <div class="flavors-list" id="flavorsList"></div>
+  </div>
+</div>
+
+<!-- Затемнение -->
+<div class="expanded-backdrop" id="backdrop"></div>
+
+<!-- Карточка описания -->
+<div class="can-details" id="canDetails">
+  <div class="details-top">
+    <span class="details-badge">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+      </svg>
+      LIT ENERGY
+    </span>
+    <button class="details-close" id="detailsClose" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <h2 class="details-title" id="detailsTitle">Original</h2>
+  <p class="details-desc" id="detailsDesc"></p>
+  <div class="details-notes" id="detailsNotes"></div>
+  <div class="details-stats" id="detailsStats"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
